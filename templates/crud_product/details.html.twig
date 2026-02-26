@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %} {% block body %}
+
+<div class="d-flex justify-content-center py-4">
+    <div class="d-flex p-3 m-3 productCard">
+        <div>
+            <img
+                src="{{ vich_uploader_asset(product, 'imageFile') }}"
+                alt="product image"
+                class="img"
+            />
+        </div>
+       
+
+            <div class="cardText px-3">
+                <h1>{{ product.name }}</h1>
+                <p>Prix : {{ product.price }} €</p>
+                {% if is_granted('ROLE_USER')%}
+                {{
+                    form_start(form, {
+                        action: path("add_cart", { id: product.id }),
+                        method: "POST"
+                    })
+                }}
+
+                {{ form_row(form.size) }}
+
+                <button type="submit" class="btn btn-primary">
+                    Ajouter au panier
+                </button>
+
+                {{ form_end(form) }}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<a href="{{ path('app_crud_product_index') }}">back to list</a>
+
+{% endblock %}

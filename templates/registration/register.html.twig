@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %} {% block body %} {% for flash_error in
+app.flashes('verify_email_error') %}
+<div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+{% endfor %}
+<div class="registerForm d-flex justify-content-center">
+    <div class="border shadow m-5 p-3">
+        <h1 class="pb-1 mb-3 pt-1">s'inscrire</h1>
+        <div class="pr-5 pt-2 pb-3 mb-3 blueBorder">
+            {{ form_errors(registrationForm) }}
+
+            {{ form_start(registrationForm) }}
+
+            <div class="n pb-3">
+                {{ form_row(registrationForm.username) }}
+            </div>
+            <div class="pb-3">
+                {{ form_row(registrationForm.email) }}
+            </div>
+            <div class="pb-3">
+                {{ form_row(registrationForm.adress) }}
+            </div>
+            <div class="pb-3">
+                {{ form_row(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="pb-3">
+                <button
+                    type="submit"
+                    class="btn btn-lg btn-primary font-weight-bold"
+                >
+                    Créer un compte
+                </button>
+                {{ form_end(registrationForm) }}
+            </div>
+        </div>
+        <div>
+            <p>Déjà inscrit ?</p>
+            <div class="pb-3">
+                <a href="{{ path('app_login') }}"
+                    ><button class="btn btn-lg btn-primary font-weight-bold">
+                        Se Connecter
+                    </button></a
+                >
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

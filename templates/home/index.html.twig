@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %} {% block body %}
+
+<div>
+    <h1>Nos produits du moment :</h1>
+
+    <div class="shopContainer">
+        {% for product in products %} {% if product.top == true %}
+        <div class="card">
+            <div class="cardBody">
+                <img
+                    src="{{ vich_uploader_asset(product, 'imageFile') }}"
+                    alt="image produit"
+                    class="cardImg"
+                />
+                <div class="description">
+                    <div>
+                        <p>{{ product.name }}</p>
+                        <p>{{ product.price }} €</p>
+                    </div>
+                    <div>
+                        <a
+                            href="{{
+                                path('app_crud_product_show', {
+                                    id: product.id
+                                })
+                            }}"
+                        >
+                            <button class="btn">voir</button></a
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %} {% endfor %}
+    </div>
+</div>
+{% endblock %}
