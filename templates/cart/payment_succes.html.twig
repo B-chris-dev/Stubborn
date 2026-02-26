@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %} {% block body %}
+<div>
+    {% for message in app.flashes('success') %}
+    <div>{{ message }}</div>
+    {% endfor %}
+</div>
+<div><p>paiment bien effectuer</p></div>
+{% endblock %}

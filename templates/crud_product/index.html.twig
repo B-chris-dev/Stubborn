@@ -1,0 +1,91 @@
+{% extends 'base.html.twig' %} {% block body %}
+<div class="productList">
+    {{ form_start(productForm, { attr: { class: "form" } }) }}
+
+    <div class="formTable">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th class="p-4">Image</th>
+                    <th class="p-4">mettre en avant</th>
+                    <th class="p-4">Nom</th>
+                    <th class="p-4">Prix</th>
+                    <th class="p-4">Stock XS</th>
+                    <th class="p-4">Stock S</th>
+                    <th class="p-4">Stock M</th>
+                    <th class="p-4">Stock L</th>
+                    <th class="p-4">Stock XL</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td class="p-4">{{ form_row(productForm.imageFile) }}</td>
+                    <td class="p-4">{{ form_row(productForm.top) }}</td>
+                    <td class="p-4">{{ form_row(productForm.name) }}</td>
+                    <td class="p-4">{{ form_row(productForm.price) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockXS) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockS) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockM) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockL) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockXL) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <button type="submit" class="btn mr-3 mb-3">Ajouter</button>
+    </div>
+    {{ form_end(productForm) }}
+
+    {% for product in products %}
+    <div class="d-flex justify-content-center productIndex pt-5">
+        <div>
+            <img
+                src="{{ vich_uploader_asset(product, 'imageFile') }}"
+                alt="product image"
+            />
+        </div>
+        <div>
+            <table class="table text-center">
+                <thead>
+                    <tr>
+                        <th class="p-4">Nom</th>
+                        <th class="p-4">Prix</th>
+                        <th class="p-4">Stock XS</th>
+                        <th class="p-4">Stock S</th>
+                        <th class="p-4">Stock M</th>
+                        <th class="p-4">Stock L</th>
+                        <th class="p-4">Stock XL</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td class="p-4">{{ product.name }}</td>
+                        <td class="p-4">{{ product.price }} €</td>
+                        <td class="p-4">{{ product.stockXS }}</td>
+                        <td class="p-4">{{ product.stockS }}</td>
+                        <td class="p-4">{{ product.stockM }}</td>
+                        <td class="p-4">{{ product.stockL }}</td>
+                        <td class="p-4">{{ product.stockXL }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="d-flex justify-content-end">
+                {{ include("crud_product/_delete_product.html.twig") }}
+
+                <a
+                    href="{{
+                        path('app_crud_product_edit', { id: product.id })
+                    }}"
+                    class="pr-2 pl-2"
+                    ><button class="btn">modifer</button></a
+                >
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %} {% block body %}
+<h1>Notre boutique :</h1>
+<div class="d-flex">
+    <div>
+        {{ form_start(form, { method: "GET" }) }}
+        {{ form_row(form.range) }}
+        <button type="submit">Filtrer</button>
+        {{ form_end(form) }}
+    </div>
+    <div class="shopContainer">
+        {% for product in products %}
+        <div class="card">
+            <div class="cardBody">
+                <img
+                    src="{{ vich_uploader_asset(product, 'imageFile') }}"
+                    alt="image produit"
+                    class="cardImg"
+                />
+                <div class="description">
+                    <p>{{ product.name }}</p>
+                    <p>{{ product.price }} €</p>
+                    <a
+                        href="{{
+                            path('app_crud_product_show', { id: product.id })
+                        }}"
+                    >
+                        <button class="btn">Voir</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

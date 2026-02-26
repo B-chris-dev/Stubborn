@@ -1,0 +1,52 @@
+
+{% extends 'base.html.twig' %}  {% block body %}
+<form method="post">
+    {% if error %}
+    <div class="alert alert-danger">
+        {{ error.messageKey|trans(error.messageData, 'security') }}
+    </div >
+    {% endif %}
+<div class="  d-flex justify-content-center login ">
+    <div class=" loginContainer border shadow p-3">
+        <h1 class="blueBorder pb-3">se connecter</h1>
+        <div class="pb-2">
+            <label for="inputUsername">Nom  d'utilisateur :</label>
+            <input
+            type="text"
+            value="{{ last_username }}"
+            name="username"
+            id="inputUsername"
+            class="form-control"
+            autocomplete="username"
+            required
+            autofocus
+        />
+        </div>
+        <div>
+            <label for="inputPassword">Mot de passe :</label>
+            <input
+            type="password"
+            name="password"
+            id="inputPassword"
+            class="form-control"
+            autocomplete="current-password"
+            required
+            />
+        </div>
+        <input
+            type="hidden"
+            name="_csrf_token"
+            data-controller="csrf-protection"
+            value="{{ csrf_token('authenticate') }}"
+        />
+
+      
+    
+        <button class="font-weight-bold btn btn-lg btn-primary ml-3 mt-3" type="submit">Se connecter</button>
+</form>
+<p class="blueBorder pt-3 pb-1"><a  href="{{path('app_forgot_password_request')}}">Mot de passe oublié</a></p>
+<p class="">Pas encore inscrit ?</p>
+<a href="{{ path('app_register') }}"><button class=" font-weight-bold btn btn-lg btn-primary ml-3">Créer un compte</button></a>
+    </div>
+</div>
+{% endblock %}

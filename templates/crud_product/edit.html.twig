@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %} {% block body %}
+<div class="editProduct">
+    <h1>Modifer un produit</h1>
+    <form method="post" enctype="multipart/form-data"></form>
+
+    {{ form_start(productForm, { attr: { class: "form" } }) }}
+
+    <div class="formTable">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th class="p-4">Image</th>
+                    <th class="p-4">mettre en avant</th>
+                    <th class="p-4">Nom</th>
+                    <th class="p-4">Prix</th>
+                    <th class="p-4">Stock XS</th>
+                    <th class="p-4">Stock S</th>
+                    <th class="p-4">Stock M</th>
+                    <th class="p-4">Stock L</th>
+                    <th class="p-4">Stock XL</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td class="p-4">
+                        {{ form_row(productForm.imageFile) }}
+                    </td>
+                    <td class="p-4">{{ form_row(productForm.top) }}</td>
+                    <td class="p-4">{{ form_row(productForm.name) }}</td>
+                    <td class="p-4">{{ form_row(productForm.price) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockXS) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockS) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockM) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockL) }}</td>
+                    <td class="p-4">{{ form_row(productForm.stockXL) }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <button type="submit" class="btn mr-3 mb-3">
+            Enregistrer modifications</button
+        ><a href="{{ path('app_crud_product_index') }}"
+            ><button class="btn">Retour à la liste</button></a
+        >
+    </div>
+    {{ form_end(productForm) }}
+</div>
+{% endblock %}
